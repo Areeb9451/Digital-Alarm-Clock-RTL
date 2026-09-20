@@ -1,0 +1,125 @@
+$date
+	Tue Sep 01 21:15:07 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1us
+$end
+$scope module aclk_keyreg_tb $end
+$var wire 4 ! key_buffer_ms_min [3:0] $end
+$var wire 4 " key_buffer_ms_hr [3:0] $end
+$var wire 4 # key_buffer_ls_min [3:0] $end
+$var wire 4 $ key_buffer_ls_hr [3:0] $end
+$var reg 1 % clk $end
+$var reg 4 & key [3:0] $end
+$var reg 1 ' reset $end
+$var reg 1 ( shift $end
+$scope module uut $end
+$var wire 1 % clk $end
+$var wire 4 ) key [3:0] $end
+$var wire 1 ' reset $end
+$var wire 1 ( shift $end
+$var reg 4 * key_buffer_ls_hr [3:0] $end
+$var reg 4 + key_buffer_ls_min [3:0] $end
+$var reg 4 , key_buffer_ms_hr [3:0] $end
+$var reg 4 - key_buffer_ms_min [3:0] $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+$end
+#0
+$dumpvars
+b0 -
+b0 ,
+b0 +
+b0 *
+b0 )
+0(
+1'
+b0 &
+0%
+b0 $
+b0 #
+b0 "
+b0 !
+$end
+#1953
+1%
+#3906
+0%
+#5859
+1%
+#7812
+0%
+#9765
+1%
+#10000
+1(
+b1 &
+b1 )
+0'
+#11718
+0%
+#13671
+b1 #
+b1 +
+1%
+#13771
+b10 &
+b10 )
+1(
+#15624
+0%
+#17577
+b10 #
+b10 +
+b1 !
+b1 -
+1%
+#17677
+b101 &
+b101 )
+1(
+#19530
+0%
+#21483
+b101 #
+b101 +
+b10 !
+b10 -
+b1 $
+b1 *
+1%
+#21583
+b1001 &
+b1001 )
+1(
+#23436
+0%
+#25389
+b1001 #
+b1001 +
+b101 !
+b101 -
+b10 $
+b10 *
+b1 "
+b1 ,
+1%
+#25489
+0(
+#27342
+0%
+#29295
+1%
+#31248
+0%
+#33201
+1%
+#35154
+0%
+#35489

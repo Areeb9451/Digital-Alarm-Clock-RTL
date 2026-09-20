@@ -1,0 +1,11 @@
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Editor temporary/backup files
+*.bak
+*.tmp
+*~
+
+# Local VS Code settings
+.vscode/
