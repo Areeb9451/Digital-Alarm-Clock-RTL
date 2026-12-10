@@ -21,3 +21,56 @@ The project focuses on modular RTL design, finite-state machine (FSM) implementa
 - **LED display support:** Includes a separate display driver for LED-based digit output.
 - **Fast-watch mode:** Provides an accelerated timekeeping mode for simulation and testing.
 - **Modular architecture:** Separates time generation, counting, input processing, control logic, registers, and display functions into individual RTL modules.
+
+
+## 3. System Architecture
+
+The Digital Alarm Clock is designed using a modular RTL architecture. The major functional blocks are:
+
+- **Time Generation:** Generates the one-second timing pulse from the input clock.
+- **Counter:** Maintains the current time.
+- **Keypad Input Processing:** Synchronizes, debounces, and detects keypad input events.
+- **Key Register:** Stores keypad digits during time entry.
+- **Alarm Register:** Stores the configured alarm time.
+- **Controller:** Controls the operating modes and coordinates time-setting and alarm-setting operations using an FSM.
+- **Display Logic:** Converts time data into display-compatible outputs.
+- **Alarm Logic:** Detects when the current time matches the configured alarm time.
+
+
+### Block Diagram
+
+```text
+                 CLOCK INPUT
+                      |
+                      v
+                TIME GENERATOR
+                      |
+                      v
+                    COUNTER
+                      |
+                      v
+                CURRENT TIME
+                      |
+             +--------+--------+
+             |                 |
+             v                 v
+        CONTROLLER        ALARM COMPARISON
+             |                 |
+       +-----+------+          v
+       |            |      SOUND ALARM
+       v            v
+  KEY REGISTER  ALARM REGISTER
+       ^
+       |
+  KEYPAD INPUT
+       |
+  SYNCHRONIZER
+       |
+   DEBOUNCER
+       |
+ KEY EVENT GENERATOR
+
+        DISPLAY LOGIC
+             |
+        LCD / LED OUTPUT
+```
