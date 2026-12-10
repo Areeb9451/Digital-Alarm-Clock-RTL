@@ -74,3 +74,9 @@ The Digital Alarm Clock is designed using a modular RTL architecture. The major 
              |
         LCD / LED OUTPUT
 ```
+
+## 4. RTL Module Description
+
+<img width="3606" height="2206" alt="digital_alarm_clock_rtl_architecture" src="https://github.com/user-attachments/assets/5c34f539-cb28-437c-8fd1-1ad175898958" />
+
+
