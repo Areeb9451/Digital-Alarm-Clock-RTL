@@ -21,6 +21,13 @@ always begin
     #1.953125 clk = ~clk;
 end
 
+
+always @(posedge one_second)
+begin
+  $display("one_second pulse at TIME = %0.3f", $realtime);
+end
+  
+  
 initial begin
     clk = 0;
     reset = 1;
@@ -29,7 +36,7 @@ initial begin
 
     reset = 0;
 
-    #1000;
+    #1010;
 
     $finish;
 end

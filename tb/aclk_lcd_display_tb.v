@@ -21,6 +21,7 @@ module aclk_lcd_display_tb;
 
     reg show_a;
     reg show_new_time;
+    reg alarm_enabled;
 
 
   // Output of DUT
@@ -45,6 +46,7 @@ module aclk_lcd_display_tb;
         .alarm_time_ls_hr(alarm_time_ls_hr),
         .alarm_time_ms_min(alarm_time_ms_min),
         .alarm_time_ls_min(alarm_time_ls_min),
+        .alarm_enabled(alarm_enabled),
 
         .key_ms_hr(key_ms_hr),
         .key_ls_hr(key_ls_hr),
@@ -84,6 +86,7 @@ module aclk_lcd_display_tb;
 
         show_a              = 1'b0;
         show_new_time       = 1'b0;
+        alarm_enabled       = 1'b0;
 
         #10;
 
@@ -134,6 +137,7 @@ module aclk_lcd_display_tb;
 
         // TEST 5 : Make alarm equal to current time ----> alarm_sound = 1
     
+        alarm_enabled = 1'b1;
 
         alarm_time_ms_hr  = 4'd1;
         alarm_time_ls_hr  = 4'd2;

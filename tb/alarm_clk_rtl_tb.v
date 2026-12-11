@@ -169,109 +169,47 @@ module alarm_clk_rtl_tb;
     //      v
     // key register shifts
     // ============================================================
+    // ============================================================
+    // Task: Enter One Key
+    // Works with synchronizer + debouncer + event generator
+    // ============================================================
 
     task press_key;
         input [3:0] key_value;
 
     begin
 
-        // ========================================================
-        // FIRST KEY
-        // ========================================================
+        $display("Entering key %0d at time %0.3f ms",
+                 key_value, $realtime);
 
-        if (dut.controller.state == SHOW_TIME)
-        begin
+        // Apply the key value
+        key = key_value;
 
-            // Press key
-            key = key_value;
+        // Wait until the debouncer and event generator
+        // recognize a new key press.
+        wait (dut.key_valid === 1'b1);
 
-            // SHOW_TIME -> KEY_STORED
-            @(posedge clk);
-            #0.1;
+        // Wait until the controller enters KEY_STORED
+        // and asserts shift.
+        wait (dut.shift === 1'b1);
 
-            // Keep key pressed.
-            // KEY_STORED has shift = 1.
-            // This clock performs the actual shift.
-            @(posedge clk);
-            #0.1;
+        // This clock edge performs the actual register shift.
+        @(posedge clk);
+        #0.1;
 
-            // Release key
-            key = 4'd10;
+        // Release the key
+        key = 4'd10;
 
-            // KEY_STORED -> KEY_WAITED
-            @(posedge clk);
-            #0.1;
+        // Wait until the debouncer recognizes key release.
+        wait (dut.key_clean === 4'd10);
 
-        end
+        // Wait until the FSM is ready for another digit.
+        wait (dut.controller.state == KEY_ENTRY);
 
+        #0.1;
 
-        // ========================================================
-        // SECOND KEY
-        // ========================================================
-
-        else if (dut.controller.state == KEY_WAITED)
-        begin
-
-            // Press key
-            key = key_value;
-
-            // KEY_WAITED -> KEY_ENTRY
-            @(posedge clk);
-            #0.1;
-
-            // KEY_ENTRY -> shift occurs
-            @(posedge clk);
-            #0.1;
-
-            // Release key
-            key = 4'd10;
-
-            // Allow controller to observe release
-            @(posedge clk);
-            #0.1;
-
-        end
-
-
-        // ========================================================
-        // THIRD / FOURTH KEY
-        // ========================================================
-
-        else if (dut.controller.state == KEY_ENTRY)
-        begin
-
-            // Press key
-            key = key_value;
-
-            // KEY_ENTRY performs shift
-            @(posedge clk);
-            #0.1;
-
-            // Release key
-            key = 4'd10;
-
-            // Allow controller to observe release
-            @(posedge clk);
-            #0.1;
-
-        end
-
-
-        // ========================================================
-        // Unexpected State
-        // ========================================================
-
-        else
-        begin
-
-            $display(
-                "ERROR: press_key called in unexpected FSM state = %b",
-                dut.controller.state
-            );
-
-            $finish;
-
-        end
+        $display("Key %0d stored successfully at time %0.3f ms",
+                 key_value, $realtime);
 
     end
     endtask
