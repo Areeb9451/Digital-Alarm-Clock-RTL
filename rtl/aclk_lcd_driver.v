@@ -1,3 +1,6 @@
+
+`timescale 1ms/1us
+
 module aclk_lcd_driver (
 
     input wire [3:0] alarm_time,

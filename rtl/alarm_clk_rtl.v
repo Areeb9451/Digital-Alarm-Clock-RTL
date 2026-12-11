@@ -6,6 +6,7 @@ module alarm_clk_rtl (
     input wire reset,
 
     input wire [3:0] key,
+    
     input wire alarm_button,
     input wire time_button,
 
@@ -17,6 +18,12 @@ module alarm_clk_rtl (
     output wire sound_alarm
 
 );
+
+wire [3:0] key_sync;
+wire [3:0] key_to_store;
+wire [3:0] key_clean;
+wire [3:0] key_event;
+wire key_valid;
 
 
 // Internal Control Signals
@@ -64,27 +71,56 @@ wire [3:0] current_time_ms_min;
 wire [3:0] current_time_ls_min;
 
 
+// Added in project 2.0
+key_synchronizer key_sync_inst (
+    .clk(clk),
+    .reset(reset),
+    .key(key),
+    .key_sync(key_sync)
+);
+
+key_debouncer #(
+    .CLK_FREQ_HZ(256),
+    .DEBOUNCE_MS(40)
+) key_debounce_inst (
+    .clk(clk),
+    .reset(reset),
+    .key_sync(key_sync),
+    .key_clean(key_clean)
+);
+
+key_event_generator key_event_inst (
+    .clk(clk),
+    .reset(reset),
+    .key_clean(key_clean),
+    .key_event(key_event),
+    .key_valid(key_valid)
+);
+
+
+
 
 // Controller
 
 
 aclk_controller controller (
-
     .clk(clk),
     .reset(reset),
     .one_second(one_second),
-
     .alarm_button(alarm_button),
     .time_button(time_button),
-    .key(key),
+
+    .key_clean(key_clean),
+    .key_event(key_event),
+    .key_valid(key_valid),
 
     .reset_count(reset_count),
     .load_new_c(load_new_c),
     .show_new_time(show_new_time),
     .show_a(show_a),
     .load_new_a(load_new_a),
-    .shift(shift)
-
+    .shift(shift),
+    .key_to_store(key_to_store)
 );
 
 
@@ -94,7 +130,7 @@ aclk_keyreg key_register (
 
     .clk(clk),
     .reset(reset),
-    .key(key),
+    .key(key_to_store),
     .shift(shift),
 
     .key_buffer_ms_hr(key_buffer_ms_hr),
