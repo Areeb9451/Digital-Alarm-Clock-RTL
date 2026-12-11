@@ -9,3 +9,9 @@ Thumbs.db
 
 # Local VS Code settings
 .vscode/
+
+# Compiled simulation output
+*.out
+
+# Simulation waveform files
+*.vcd
