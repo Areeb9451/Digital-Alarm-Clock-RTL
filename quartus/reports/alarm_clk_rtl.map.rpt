@@ -1,0 +1,673 @@
+Analysis & Synthesis report for alarm_clk_rtl
+Mon Dec  7 08:18:30 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. State Machine - |alarm_clk_rtl|aclk_controller:controller|state
+  9. Registers Removed During Synthesis
+ 10. General Register Statistics
+ 11. Inverted Register Statistics
+ 12. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 13. Parameter Settings for User Entity Instance: key_debouncer:key_debounce_inst
+ 14. Parameter Settings for User Entity Instance: alarm_clock_core:core|time_generator:tg
+ 15. Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Div0
+ 16. Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Mod0
+ 17. Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Div1
+ 18. Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Mod1
+ 19. Port Connectivity Checks: "alarm_clock_core:core"
+ 20. Port Connectivity Checks: "aclk_controller:controller"
+ 21. Post-Synthesis Netlist Statistics for Top Partition
+ 22. Elapsed Time Per Partition
+ 23. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Mon Dec  7 08:18:30 2026           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; alarm_clk_rtl                                   ;
+; Top-level Entity Name              ; alarm_clk_rtl                                   ;
+; Family                             ; MAX 10                                          ;
+; Total logic elements               ; 333                                             ;
+;     Total combinational functions  ; 280                                             ;
+;     Dedicated logic registers      ; 103                                             ;
+; Total registers                    ; 103                                             ;
+; Total pins                         ; 41                                              ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 0                                               ;
+; Embedded Multiplier 9-bit elements ; 0                                               ;
+; Total PLLs                         ; 0                                               ;
+; UFM blocks                         ; 0                                               ;
+; ADC blocks                         ; 0                                               ;
++------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                              ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                           ; Setting            ; Default Value      ;
++------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                           ; 10M04DCU324I7G     ;                    ;
+; Top-level entity name                                            ; alarm_clk_rtl      ; alarm_clk_rtl      ;
+; Family name                                                      ; MAX 10             ; Cyclone V          ;
+; Use smart compilation                                            ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation ; On                 ; On                 ;
+; Enable compact report table                                      ; Off                ; Off                ;
+; Restructure Multiplexers                                         ; Auto               ; Auto               ;
+; Create Debugging Nodes for IP Cores                              ; Off                ; Off                ;
+; Preserve fewer node names                                        ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                    ; Enable             ; Enable             ;
+; Verilog Version                                                  ; Verilog_2001       ; Verilog_2001       ;
+; VHDL Version                                                     ; VHDL_1993          ; VHDL_1993          ;
+; State Machine Processing                                         ; Auto               ; Auto               ;
+; Safe State Machine                                               ; Off                ; Off                ;
+; Extract Verilog State Machines                                   ; On                 ; On                 ;
+; Extract VHDL State Machines                                      ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                       ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                   ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                          ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                        ; On                 ; On                 ;
+; Parallel Synthesis                                               ; On                 ; On                 ;
+; DSP Block Balancing                                              ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                               ; On                 ; On                 ;
+; Power-Up Don't Care                                              ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                     ; Off                ; Off                ;
+; Remove Duplicate Registers                                       ; On                 ; On                 ;
+; Ignore CARRY Buffers                                             ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                           ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                            ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                        ; Off                ; Off                ;
+; Ignore LCELL Buffers                                             ; Off                ; Off                ;
+; Ignore SOFT Buffers                                              ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                   ; Off                ; Off                ;
+; Optimization Technique                                           ; Balanced           ; Balanced           ;
+; Carry Chain Length                                               ; 70                 ; 70                 ;
+; Auto Carry Chains                                                ; On                 ; On                 ;
+; Auto Open-Drain Pins                                             ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                            ; Off                ; Off                ;
+; Auto ROM Replacement                                             ; On                 ; On                 ;
+; Auto RAM Replacement                                             ; On                 ; On                 ;
+; Auto DSP Block Replacement                                       ; On                 ; On                 ;
+; Auto Shift Register Replacement                                  ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                  ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                    ; On                 ; On                 ;
+; Strict RAM Replacement                                           ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                           ; Off                ; Off                ;
+; Auto RAM Block Balancing                                         ; On                 ; On                 ;
+; Auto RAM to Logic Cell Conversion                                ; Off                ; Off                ;
+; Auto Resource Sharing                                            ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                               ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                    ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing              ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                ; Off                ; Off                ;
+; Timing-Driven Synthesis                                          ; On                 ; On                 ;
+; Report Parameter Settings                                        ; On                 ; On                 ;
+; Report Source Assignments                                        ; On                 ; On                 ;
+; Report Connectivity Checks                                       ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                               ; Off                ; Off                ;
+; Synchronization Register Chain Length                            ; 2                  ; 2                  ;
+; Power Optimization During Synthesis                              ; Normal compilation ; Normal compilation ;
+; HDL message level                                                ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                  ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report         ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report               ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report        ; 100                ; 100                ;
+; Clock MUX Protection                                             ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                      ; Off                ; Off                ;
+; Block Design Naming                                              ; Auto               ; Auto               ;
+; SDC constraint protection                                        ; Off                ; Off                ;
+; Synthesis Effort                                                 ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal     ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                             ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                               ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                      ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                           ; On                 ; On                 ;
++------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 4           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.00        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processors 2-4         ;   0.1%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                   ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                               ; Library ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------+---------+
+; ../rtl/time_to_bcd.v             ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v                   ;         ;
+; ../rtl/time_generator.v          ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/time_generator.v                ;         ;
+; ../rtl/key_synchronizer.v        ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/key_synchronizer.v              ;         ;
+; ../rtl/key_event_generator.v     ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/key_event_generator.v           ;         ;
+; ../rtl/key_debouncer.v           ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/key_debouncer.v                 ;         ;
+; ../rtl/counter.v                 ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/counter.v                       ;         ;
+; ../rtl/alarm_clock_core.v        ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clock_core.v              ;         ;
+; ../rtl/alarm_clk_rtl.v           ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v                 ;         ;
+; ../rtl/aclk_lcd_driver.v         ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_lcd_driver.v               ;         ;
+; ../rtl/aclk_lcd_display.v        ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_lcd_display.v              ;         ;
+; ../rtl/aclk_keyreg.v             ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_keyreg.v                   ;         ;
+; ../rtl/aclk_controller.v         ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_controller.v               ;         ;
+; ../rtl/aclk_areg.v               ; yes             ; User Verilog HDL File        ; D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_areg.v                     ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; d:/altera_lite_25.1std/quartus/libraries/megafunctions/lpm_divide.tdf      ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; d:/altera_lite_25.1std/quartus/libraries/megafunctions/abs_divider.inc     ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; d:/altera_lite_25.1std/quartus/libraries/megafunctions/sign_div_unsign.inc ;         ;
+; aglobal251.inc                   ; yes             ; Megafunction                 ; d:/altera_lite_25.1std/quartus/libraries/megafunctions/aglobal251.inc      ;         ;
+; db/lpm_divide_6sl.tdf            ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_6sl.tdf       ;         ;
+; db/sign_div_unsign_8kh.tdf       ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/sign_div_unsign_8kh.tdf  ;         ;
+; db/alt_u_div_qee.tdf             ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/alt_u_div_qee.tdf        ;         ;
+; db/add_sub_t3c.tdf               ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/add_sub_t3c.tdf          ;         ;
+; db/add_sub_u3c.tdf               ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/add_sub_u3c.tdf          ;         ;
+; db/lpm_divide_9kl.tdf            ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_9kl.tdf       ;         ;
+; db/lpm_divide_7sl.tdf            ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_7sl.tdf       ;         ;
+; db/sign_div_unsign_9kh.tdf       ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/sign_div_unsign_9kh.tdf  ;         ;
+; db/alt_u_div_see.tdf             ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/alt_u_div_see.tdf        ;         ;
+; db/lpm_divide_akl.tdf            ; yes             ; Auto-Generated Megafunction  ; D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_akl.tdf       ;         ;
++----------------------------------+-----------------+------------------------------+----------------------------------------------------------------------------+---------+
+
+
++---------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary             ;
++---------------------------------------------+-----------+
+; Resource                                    ; Usage     ;
++---------------------------------------------+-----------+
+; Estimated Total logic elements              ; 333       ;
+;                                             ;           ;
+; Total combinational functions               ; 280       ;
+; Logic element usage by number of LUT inputs ;           ;
+;     -- 4 input functions                    ; 98        ;
+;     -- 3 input functions                    ; 62        ;
+;     -- <=2 input functions                  ; 120       ;
+;                                             ;           ;
+; Logic elements by mode                      ;           ;
+;     -- normal mode                          ; 216       ;
+;     -- arithmetic mode                      ; 64        ;
+;                                             ;           ;
+; Total registers                             ; 103       ;
+;     -- Dedicated logic registers            ; 103       ;
+;     -- I/O registers                        ; 0         ;
+;                                             ;           ;
+; I/O pins                                    ; 41        ;
+;                                             ;           ;
+; Embedded Multiplier 9-bit elements          ; 0         ;
+;                                             ;           ;
+; Maximum fan-out node                        ; clk~input ;
+; Maximum fan-out                             ; 103       ;
+; Total fan-out                               ; 1223      ;
+; Average fan-out                             ; 2.63      ;
++---------------------------------------------+-----------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                        ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Memory Bits ; UFM Blocks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; ADC blocks ; Full Hierarchy Name                                                                                                                  ; Entity Name         ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |alarm_clk_rtl                            ; 280 (0)             ; 103 (0)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 41   ; 0            ; 0          ; |alarm_clk_rtl                                                                                                                       ; alarm_clk_rtl       ; work         ;
+;    |aclk_areg:alarm_register|             ; 0 (0)               ; 17 (17)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_areg:alarm_register                                                                                              ; aclk_areg           ; work         ;
+;    |aclk_controller:controller|           ; 36 (36)             ; 15 (15)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_controller:controller                                                                                            ; aclk_controller     ; work         ;
+;    |aclk_keyreg:key_register|             ; 2 (2)               ; 16 (16)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_keyreg:key_register                                                                                              ; aclk_keyreg         ; work         ;
+;    |aclk_lcd_display:lcd_display|         ; 56 (11)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_lcd_display:lcd_display                                                                                          ; aclk_lcd_display    ; work         ;
+;       |aclk_lcd_driver:lcd_ls_hr|         ; 12 (12)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_lcd_display:lcd_display|aclk_lcd_driver:lcd_ls_hr                                                                ; aclk_lcd_driver     ; work         ;
+;       |aclk_lcd_driver:lcd_ls_min|        ; 12 (12)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_lcd_display:lcd_display|aclk_lcd_driver:lcd_ls_min                                                               ; aclk_lcd_driver     ; work         ;
+;       |aclk_lcd_driver:lcd_ms_hr|         ; 10 (10)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_lcd_display:lcd_display|aclk_lcd_driver:lcd_ms_hr                                                                ; aclk_lcd_driver     ; work         ;
+;       |aclk_lcd_driver:lcd_ms_min|        ; 11 (11)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|aclk_lcd_display:lcd_display|aclk_lcd_driver:lcd_ms_min                                                               ; aclk_lcd_driver     ; work         ;
+;    |alarm_clock_core:core|                ; 65 (0)              ; 26 (0)                    ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|alarm_clock_core:core                                                                                                 ; alarm_clock_core    ; work         ;
+;       |counter:cnt|                       ; 54 (54)             ; 17 (17)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|alarm_clock_core:core|counter:cnt                                                                                     ; counter             ; work         ;
+;       |time_generator:tg|                 ; 11 (11)             ; 9 (9)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|alarm_clock_core:core|time_generator:tg                                                                               ; time_generator      ; work         ;
+;    |key_debouncer:key_debounce_inst|      ; 13 (13)             ; 12 (12)                   ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|key_debouncer:key_debounce_inst                                                                                       ; key_debouncer       ; work         ;
+;    |key_event_generator:key_event_inst|   ; 6 (6)               ; 9 (9)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|key_event_generator:key_event_inst                                                                                    ; key_event_generator ; work         ;
+;    |key_synchronizer:key_sync_inst|       ; 2 (2)               ; 8 (8)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|key_synchronizer:key_sync_inst                                                                                        ; key_synchronizer    ; work         ;
+;    |time_to_bcd:converter|                ; 100 (0)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter                                                                                                 ; time_to_bcd         ; work         ;
+;       |lpm_divide:Div0|                   ; 17 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div0                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_6sl:auto_generated|  ; 17 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div0|lpm_divide_6sl:auto_generated                                                   ; lpm_divide_6sl      ; work         ;
+;             |sign_div_unsign_8kh:divider| ; 17 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div0|lpm_divide_6sl:auto_generated|sign_div_unsign_8kh:divider                       ; sign_div_unsign_8kh ; work         ;
+;                |alt_u_div_qee:divider|    ; 17 (17)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div0|lpm_divide_6sl:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_qee:divider ; alt_u_div_qee       ; work         ;
+;       |lpm_divide:Div1|                   ; 30 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div1                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_7sl:auto_generated|  ; 30 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div1|lpm_divide_7sl:auto_generated                                                   ; lpm_divide_7sl      ; work         ;
+;             |sign_div_unsign_9kh:divider| ; 30 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div1|lpm_divide_7sl:auto_generated|sign_div_unsign_9kh:divider                       ; sign_div_unsign_9kh ; work         ;
+;                |alt_u_div_see:divider|    ; 30 (30)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Div1|lpm_divide_7sl:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_see:divider ; alt_u_div_see       ; work         ;
+;       |lpm_divide:Mod0|                   ; 20 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_9kl:auto_generated|  ; 20 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod0|lpm_divide_9kl:auto_generated                                                   ; lpm_divide_9kl      ; work         ;
+;             |sign_div_unsign_8kh:divider| ; 20 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod0|lpm_divide_9kl:auto_generated|sign_div_unsign_8kh:divider                       ; sign_div_unsign_8kh ; work         ;
+;                |alt_u_div_qee:divider|    ; 20 (20)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod0|lpm_divide_9kl:auto_generated|sign_div_unsign_8kh:divider|alt_u_div_qee:divider ; alt_u_div_qee       ; work         ;
+;       |lpm_divide:Mod1|                   ; 33 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod1                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_akl:auto_generated|  ; 33 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod1|lpm_divide_akl:auto_generated                                                   ; lpm_divide_akl      ; work         ;
+;             |sign_div_unsign_9kh:divider| ; 33 (0)              ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod1|lpm_divide_akl:auto_generated|sign_div_unsign_9kh:divider                       ; sign_div_unsign_9kh ; work         ;
+;                |alt_u_div_see:divider|    ; 33 (33)             ; 0 (0)                     ; 0           ; 0          ; 0            ; 0       ; 0         ; 0    ; 0            ; 0          ; |alarm_clk_rtl|time_to_bcd:converter|lpm_divide:Mod1|lpm_divide_akl:auto_generated|sign_div_unsign_9kh:divider|alt_u_div_see:divider ; alt_u_div_see       ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------+------------+--------------+---------+-----------+------+--------------+------------+--------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
+Encoding Type:  One-Hot
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; State Machine - |alarm_clk_rtl|aclk_controller:controller|state                                                                                                     ;
++------------------------+------------------------+----------------------+-----------------+------------------+------------------+------------------+-----------------+
+; Name                   ; state.SET_CURRENT_TIME ; state.SET_ALARM_TIME ; state.KEY_ENTRY ; state.KEY_WAITED ; state.KEY_STORED ; state.SHOW_ALARM ; state.SHOW_TIME ;
++------------------------+------------------------+----------------------+-----------------+------------------+------------------+------------------+-----------------+
+; state.SHOW_TIME        ; 0                      ; 0                    ; 0               ; 0                ; 0                ; 0                ; 0               ;
+; state.SHOW_ALARM       ; 0                      ; 0                    ; 0               ; 0                ; 0                ; 1                ; 1               ;
+; state.KEY_STORED       ; 0                      ; 0                    ; 0               ; 0                ; 1                ; 0                ; 1               ;
+; state.KEY_WAITED       ; 0                      ; 0                    ; 0               ; 1                ; 0                ; 0                ; 1               ;
+; state.KEY_ENTRY        ; 0                      ; 0                    ; 1               ; 0                ; 0                ; 0                ; 1               ;
+; state.SET_ALARM_TIME   ; 0                      ; 1                    ; 0               ; 0                ; 0                ; 0                ; 1               ;
+; state.SET_CURRENT_TIME ; 1                      ; 0                    ; 0               ; 0                ; 0                ; 0                ; 1               ;
++------------------------+------------------------+----------------------+-----------------+------------------+------------------+------------------+-----------------+
+
+
++------------------------------------------------------------+
+; Registers Removed During Synthesis                         ;
++---------------------------------------+--------------------+
+; Register name                         ; Reason for Removal ;
++---------------------------------------+--------------------+
+; aclk_controller:controller|state~4    ; Lost fanout        ;
+; aclk_controller:controller|state~5    ; Lost fanout        ;
+; aclk_controller:controller|state~6    ; Lost fanout        ;
+; Total Number of Removed Registers = 3 ;                    ;
++---------------------------------------+--------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 103   ;
+; Number of registers using Synchronous Clear  ; 6     ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 103   ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 62    ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++--------------------------------------------------------------+
+; Inverted Register Statistics                                 ;
++----------------------------------------------------+---------+
+; Inverted Register                                  ; Fan out ;
++----------------------------------------------------+---------+
+; key_debouncer:key_debounce_inst|key_clean[3]       ; 4       ;
+; key_debouncer:key_debounce_inst|key_clean[1]       ; 4       ;
+; aclk_controller:controller|key_to_store[1]         ; 1       ;
+; aclk_controller:controller|key_to_store[3]         ; 1       ;
+; key_debouncer:key_debounce_inst|candidate_key[3]   ; 3       ;
+; key_synchronizer:key_sync_inst|key_sync[1]         ; 2       ;
+; key_debouncer:key_debounce_inst|candidate_key[1]   ; 3       ;
+; key_synchronizer:key_sync_inst|key_sync[3]         ; 2       ;
+; key_event_generator:key_event_inst|key_previous[3] ; 1       ;
+; key_event_generator:key_event_inst|key_previous[1] ; 1       ;
+; key_event_generator:key_event_inst|key_event[1]    ; 1       ;
+; key_event_generator:key_event_inst|key_event[3]    ; 1       ;
+; key_synchronizer:key_sync_inst|key_sync_ff1[1]     ; 1       ;
+; key_synchronizer:key_sync_inst|key_sync_ff1[3]     ; 1       ;
+; Total number of inverted registers = 14            ;         ;
++----------------------------------------------------+---------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                                                        ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                                                              ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------+
+; 3:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |alarm_clk_rtl|aclk_controller:controller|timeout_count[1]                              ;
+; 4:1                ; 5 bits    ; 10 LEs        ; 10 LEs               ; 0 LEs                  ; Yes        ; |alarm_clk_rtl|alarm_clock_core:core|counter:cnt|hours[4]                               ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |alarm_clk_rtl|alarm_clock_core:core|counter:cnt|seconds[0]                             ;
+; 4:1                ; 6 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; Yes        ; |alarm_clk_rtl|alarm_clock_core:core|counter:cnt|minutes[3]                             ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 4 LEs                ; 4 LEs                  ; Yes        ; |alarm_clk_rtl|key_debouncer:key_debounce_inst|debounce_count[3]                        ;
+; 4:1                ; 16 bits   ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |alarm_clk_rtl|aclk_lcd_display:lcd_display|aclk_lcd_driver:lcd_ls_min|selected_time[0] ;
+; 11:1               ; 5 bits    ; 35 LEs        ; 30 LEs               ; 5 LEs                  ; No         ; |alarm_clk_rtl|aclk_controller:controller|Selector2                                     ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 8 LEs                ; 8 LEs                  ; No         ; |alarm_clk_rtl|aclk_controller:controller|Selector0                                     ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+-----------------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: key_debouncer:key_debounce_inst ;
++----------------+-------+-----------------------------------------------------+
+; Parameter Name ; Value ; Type                                                ;
++----------------+-------+-----------------------------------------------------+
+; CLK_FREQ_HZ    ; 256   ; Signed Integer                                      ;
+; DEBOUNCE_MS    ; 40    ; Signed Integer                                      ;
++----------------+-------+-----------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: alarm_clock_core:core|time_generator:tg ;
++----------------+-------+-------------------------------------------------------------+
+; Parameter Name ; Value ; Type                                                        ;
++----------------+-------+-------------------------------------------------------------+
+; CLK_FREQ_HZ    ; 256   ; Signed Integer                                              ;
++----------------+-------+-------------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Div0 ;
++------------------------+----------------+----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                         ;
++------------------------+----------------+----------------------------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                                      ;
+; LPM_WIDTHD             ; 4              ; Untyped                                      ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_PIPELINE           ; 0              ; Untyped                                      ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                      ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                      ;
+; CBXI_PARAMETER         ; lpm_divide_6sl ; Untyped                                      ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                      ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                      ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                   ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                 ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                 ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                               ;
++------------------------+----------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Mod0 ;
++------------------------+----------------+----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                         ;
++------------------------+----------------+----------------------------------------------+
+; LPM_WIDTHN             ; 5              ; Untyped                                      ;
+; LPM_WIDTHD             ; 4              ; Untyped                                      ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_PIPELINE           ; 0              ; Untyped                                      ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                      ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                      ;
+; CBXI_PARAMETER         ; lpm_divide_9kl ; Untyped                                      ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                      ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                      ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                   ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                 ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                 ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                               ;
++------------------------+----------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Div1 ;
++------------------------+----------------+----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                         ;
++------------------------+----------------+----------------------------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                                      ;
+; LPM_WIDTHD             ; 4              ; Untyped                                      ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_PIPELINE           ; 0              ; Untyped                                      ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                      ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                      ;
+; CBXI_PARAMETER         ; lpm_divide_7sl ; Untyped                                      ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                      ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                      ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                   ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                 ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                 ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                               ;
++------------------------+----------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: time_to_bcd:converter|lpm_divide:Mod1 ;
++------------------------+----------------+----------------------------------------------+
+; Parameter Name         ; Value          ; Type                                         ;
++------------------------+----------------+----------------------------------------------+
+; LPM_WIDTHN             ; 6              ; Untyped                                      ;
+; LPM_WIDTHD             ; 4              ; Untyped                                      ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                      ;
+; LPM_PIPELINE           ; 0              ; Untyped                                      ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                      ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                      ;
+; CBXI_PARAMETER         ; lpm_divide_akl ; Untyped                                      ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                      ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                      ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                                   ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                                 ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                                 ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                               ;
++------------------------+----------------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "alarm_clock_core:core"                                                                 ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; Port    ; Type   ; Severity ; Details                                                                             ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+; seconds ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++---------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------+
+; Port Connectivity Checks: "aclk_controller:controller"                                                                ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; Port        ; Type   ; Severity ; Details                                                                             ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+; reset_count ; Output ; Info     ; Connected to dangling logic. Logic that only feeds a dangling port will be removed. ;
++-------------+--------+----------+-------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; boundary_port         ; 41                          ;
+; cycloneiii_ff         ; 103                         ;
+;     CLR               ; 41                          ;
+;     ENA CLR           ; 56                          ;
+;     ENA CLR SCLR      ; 6                           ;
+; cycloneiii_lcell_comb ; 282                         ;
+;     arith             ; 64                          ;
+;         2 data inputs ; 34                          ;
+;         3 data inputs ; 30                          ;
+;     normal            ; 218                         ;
+;         0 data inputs ; 12                          ;
+;         1 data inputs ; 9                           ;
+;         2 data inputs ; 67                          ;
+;         3 data inputs ; 32                          ;
+;         4 data inputs ; 98                          ;
+;                       ;                             ;
+; Max LUT depth         ; 10.10                       ;
+; Average LUT depth     ; 4.94                        ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:00:05     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Dec  7 08:18:02 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off Digital_Alarm_Clock -c alarm_clk_rtl
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/time_to_bcd.v
+    Info (12023): Found entity 1: time_to_bcd File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/time_generator.v
+    Info (12023): Found entity 1: time_generator File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_generator.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/key_synchronizer.v
+    Info (12023): Found entity 1: key_synchronizer File: D:/Verilog_Project/Digital Alarm Clock/rtl/key_synchronizer.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/key_event_generator.v
+    Info (12023): Found entity 1: key_event_generator File: D:/Verilog_Project/Digital Alarm Clock/rtl/key_event_generator.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/key_debouncer.v
+    Info (12023): Found entity 1: key_debouncer File: D:/Verilog_Project/Digital Alarm Clock/rtl/key_debouncer.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/counter.v
+    Info (12023): Found entity 1: counter File: D:/Verilog_Project/Digital Alarm Clock/rtl/counter.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/alarm_clock_core.v
+    Info (12023): Found entity 1: alarm_clock_core File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clock_core.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/alarm_clk_rtl.v
+    Info (12023): Found entity 1: alarm_clk_rtl File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/aclk_lcd_driver.v
+    Info (12023): Found entity 1: aclk_lcd_driver File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_lcd_driver.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/aclk_lcd_display.v
+    Info (12023): Found entity 1: aclk_lcd_display File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_lcd_display.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/aclk_keyreg.v
+    Info (12023): Found entity 1: aclk_keyreg File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_keyreg.v Line: 3
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/aclk_controller.v
+    Info (12023): Found entity 1: aclk_controller File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_controller.v Line: 4
+Info (12021): Found 1 design units, including 1 entities, in source file /verilog_project/digital alarm clock/rtl/aclk_areg.v
+    Info (12023): Found entity 1: aclk_areg File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_areg.v Line: 3
+Info (12127): Elaborating entity "alarm_clk_rtl" for the top level hierarchy
+Info (12128): Elaborating entity "key_synchronizer" for hierarchy "key_synchronizer:key_sync_inst" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 80
+Info (12128): Elaborating entity "key_debouncer" for hierarchy "key_debouncer:key_debounce_inst" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 90
+Info (12128): Elaborating entity "key_event_generator" for hierarchy "key_event_generator:key_event_inst" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 98
+Info (12128): Elaborating entity "aclk_controller" for hierarchy "aclk_controller:controller" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 124
+Info (12128): Elaborating entity "aclk_keyreg" for hierarchy "aclk_keyreg:key_register" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 141
+Info (12128): Elaborating entity "aclk_areg" for hierarchy "aclk_areg:alarm_register" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 163
+Warning (10230): Verilog HDL assignment warning at aclk_areg.v(33): truncated value with size 4 to match size of target (1) File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_areg.v Line: 33
+Warning (10230): Verilog HDL assignment warning at aclk_areg.v(45): truncated value with size 4 to match size of target (1) File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_areg.v Line: 45
+Info (12128): Elaborating entity "alarm_clock_core" for hierarchy "alarm_clock_core:core" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 186
+Info (12128): Elaborating entity "time_generator" for hierarchy "alarm_clock_core:core|time_generator:tg" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clock_core.v Line: 38
+Info (12128): Elaborating entity "counter" for hierarchy "alarm_clock_core:core|counter:cnt" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clock_core.v Line: 57
+Info (12128): Elaborating entity "time_to_bcd" for hierarchy "time_to_bcd:converter" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 201
+Warning (10230): Verilog HDL assignment warning at time_to_bcd.v(14): truncated value with size 32 to match size of target (4) File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 14
+Warning (10230): Verilog HDL assignment warning at time_to_bcd.v(15): truncated value with size 32 to match size of target (4) File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 15
+Warning (10230): Verilog HDL assignment warning at time_to_bcd.v(17): truncated value with size 32 to match size of target (4) File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 17
+Warning (10230): Verilog HDL assignment warning at time_to_bcd.v(18): truncated value with size 32 to match size of target (4) File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 18
+Info (12128): Elaborating entity "aclk_lcd_display" for hierarchy "aclk_lcd_display:lcd_display" File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 241
+Info (12128): Elaborating entity "aclk_lcd_driver" for hierarchy "aclk_lcd_display:lcd_display|aclk_lcd_driver:lcd_ms_hr" File: D:/Verilog_Project/Digital Alarm Clock/rtl/aclk_lcd_display.v Line: 61
+Info (278001): Inferred 4 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "time_to_bcd:converter|Div0" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 14
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "time_to_bcd:converter|Mod0" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 15
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "time_to_bcd:converter|Div1" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 17
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "time_to_bcd:converter|Mod1" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 18
+Info (12130): Elaborated megafunction instantiation "time_to_bcd:converter|lpm_divide:Div0" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 14
+Info (12133): Instantiated megafunction "time_to_bcd:converter|lpm_divide:Div0" with the following parameter: File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 14
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_6sl.tdf
+    Info (12023): Found entity 1: lpm_divide_6sl File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_6sl.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_8kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_8kh File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/sign_div_unsign_8kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_qee.tdf
+    Info (12023): Found entity 1: alt_u_div_qee File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/alt_u_div_qee.tdf Line: 27
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_t3c.tdf
+    Info (12023): Found entity 1: add_sub_t3c File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/add_sub_t3c.tdf Line: 23
+Info (12021): Found 1 design units, including 1 entities, in source file db/add_sub_u3c.tdf
+    Info (12023): Found entity 1: add_sub_u3c File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/add_sub_u3c.tdf Line: 23
+Info (12130): Elaborated megafunction instantiation "time_to_bcd:converter|lpm_divide:Mod0" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 15
+Info (12133): Instantiated megafunction "time_to_bcd:converter|lpm_divide:Mod0" with the following parameter: File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 15
+    Info (12134): Parameter "LPM_WIDTHN" = "5"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_9kl.tdf
+    Info (12023): Found entity 1: lpm_divide_9kl File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_9kl.tdf Line: 25
+Info (12130): Elaborated megafunction instantiation "time_to_bcd:converter|lpm_divide:Div1" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 17
+Info (12133): Instantiated megafunction "time_to_bcd:converter|lpm_divide:Div1" with the following parameter: File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 17
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_7sl.tdf
+    Info (12023): Found entity 1: lpm_divide_7sl File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_7sl.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_9kh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_9kh File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/sign_div_unsign_9kh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_see.tdf
+    Info (12023): Found entity 1: alt_u_div_see File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/alt_u_div_see.tdf Line: 27
+Info (12130): Elaborated megafunction instantiation "time_to_bcd:converter|lpm_divide:Mod1" File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 18
+Info (12133): Instantiated megafunction "time_to_bcd:converter|lpm_divide:Mod1" with the following parameter: File: D:/Verilog_Project/Digital Alarm Clock/rtl/time_to_bcd.v Line: 18
+    Info (12134): Parameter "LPM_WIDTHN" = "6"
+    Info (12134): Parameter "LPM_WIDTHD" = "4"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_akl.tdf
+    Info (12023): Found entity 1: lpm_divide_akl File: D:/Verilog_Project/Digital Alarm Clock/quartus/db/lpm_divide_akl.tdf Line: 25
+Info (13000): Registers with preset signals will power-up high File: D:/Verilog_Project/Digital Alarm Clock/rtl/key_debouncer.v Line: 36
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "display_ms_hr[4]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 13
+    Warning (13410): Pin "display_ms_hr[5]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 13
+    Warning (13410): Pin "display_ms_hr[6]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 13
+    Warning (13410): Pin "display_ms_hr[7]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 13
+    Warning (13410): Pin "display_ls_hr[4]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 14
+    Warning (13410): Pin "display_ls_hr[5]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 14
+    Warning (13410): Pin "display_ls_hr[6]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 14
+    Warning (13410): Pin "display_ls_hr[7]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 14
+    Warning (13410): Pin "display_ms_min[4]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 15
+    Warning (13410): Pin "display_ms_min[5]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 15
+    Warning (13410): Pin "display_ms_min[6]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 15
+    Warning (13410): Pin "display_ms_min[7]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 15
+    Warning (13410): Pin "display_ls_min[4]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 16
+    Warning (13410): Pin "display_ls_min[5]" is stuck at VCC File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 16
+    Warning (13410): Pin "display_ls_min[6]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 16
+    Warning (13410): Pin "display_ls_min[7]" is stuck at GND File: D:/Verilog_Project/Digital Alarm Clock/rtl/alarm_clk_rtl.v Line: 16
+Info (286030): Timing-Driven Synthesis is running
+Info (17049): 3 registers lost all their fanouts during netlist optimizations.
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 374 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 8 input pins
+    Info (21059): Implemented 33 output pins
+    Info (21061): Implemented 333 logic cells
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 24 warnings
+    Info: Peak virtual memory: 4792 megabytes
+    Info: Processing ended: Mon Dec  7 08:18:30 2026
+    Info: Elapsed time: 00:00:28
+    Info: Total CPU time (on all processors): 00:00:39
+
+
